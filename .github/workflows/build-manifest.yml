@@ -1,0 +1,31 @@
+name: Auto Scan FNF Assets and Mods
+
+on:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: write
+
+jobs:
+  build-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run scan.js to generate manifest.json
+        run: node scan.js
+
+      - name: Commit updated manifest.json
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add manifest.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "Auto-update manifest.json"
+          git push
