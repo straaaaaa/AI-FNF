@@ -1,0 +1,353 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #0f0f15;
+  color: #ffffff;
+  overflow: hidden;
+  user-select: none;
+}
+
+.screen {
+  display: none;
+  width: 100vw;
+  height: 100vh;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: #181822;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #ff007f;
+}
+
+.title-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #ff007f;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.badge {
+  background: #2b2b3d;
+  color: #00e5ff;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.room-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+input[type="text"], select {
+  padding: 8px 12px;
+  background: #232332;
+  border: 1px solid #444;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.lobby-main {
+  display: grid;
+  grid-template-columns: 1.2fr 1.1fr 1fr;
+  gap: 16px;
+  padding: 16px;
+  flex: 1;
+  height: calc(100vh - 64px);
+}
+
+.panel {
+  background: #181822;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #2e2e40;
+  overflow: hidden;
+}
+
+.panel h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.05rem;
+  border-bottom: 1px solid #333;
+  padding-bottom: 8px;
+  color: #00e5ff;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.panel-header h2 {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.diff-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+}
+
+#song-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+#song-list li {
+  padding: 10px 12px;
+  background: #222230;
+  margin-bottom: 6px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.12s;
+}
+
+#song-list li:hover {
+  background: #2f2f44;
+}
+
+#song-list li.selected {
+  background: #ff007f;
+  font-weight: bold;
+}
+
+.mod-tag {
+  font-size: 0.72rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.4);
+  color: #ffea00;
+}
+
+.player-card {
+  background: #222230;
+  padding: 14px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  border: 1px solid #333;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-top h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #aaa;
+}
+
+.player-display-name {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 6px 0 10px 0;
+}
+
+.select-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.select-row select {
+  flex: 1;
+}
+
+.ready-badge {
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #444;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.ready-badge.ready {
+  background: #00e676;
+  color: #000;
+}
+
+.controls-guide {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #aaa;
+  margin: 6px 0;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+button {
+  background: #00e5ff;
+  color: #000;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+.primary-btn {
+  flex: 1;
+  font-size: 1.05rem;
+  padding: 12px;
+  background: #00e676;
+}
+
+.danger-btn {
+  background: #ff1744;
+  color: #fff;
+  margin-top: 8px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* チャット */
+#chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  background: #101017;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.chat-msg {
+  margin-bottom: 6px;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.chat-msg.system {
+  color: #ffea00;
+  font-style: italic;
+}
+
+.quick-chat {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.qc-btn {
+  padding: 4px 8px;
+  font-size: 0.78rem;
+  background: #2b2b3d;
+  color: #fff;
+}
+
+.chat-input-area {
+  display: flex;
+  gap: 6px;
+}
+
+.chat-input-area input {
+  flex: 1;
+}
+
+/* PlayState */
+#play-screen {
+  position: relative;
+  background: #000;
+}
+
+.hud-top {
+  position: absolute;
+  top: 12px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 32px;
+  z-index: 10;
+  font-weight: bold;
+  font-size: 1.05rem;
+  text-shadow: 2px 2px 0 #000, -1px -1px 0 #000;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ingame-overlay {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  z-index: 10;
+}
+
+/* リザルト画面 */
+#result-screen {
+  justify-content: center;
+  align-items: center;
+  background: rgba(10, 10, 16, 0.95);
+}
+
+.result-box {
+  background: #181822;
+  border: 2px solid #ff007f;
+  border-radius: 12px;
+  padding: 32px 48px;
+  text-align: center;
+  min-width: 480px;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 24px 0;
+  background: #222230;
+  padding: 20px;
+  border-radius: 8px;
+}
